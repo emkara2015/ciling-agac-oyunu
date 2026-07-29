@@ -1,0 +1,52 @@
+{
+	"name": "ProtoTarget",
+	"plugin-id": "Sprite",
+	"sid": 945802671549368,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 889,
+						"height": 373,
+						"originX": 0.5,
+						"originY": 0.8,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 9100005,
+						"collisionPoly": {
+							"points": [
+								0.05,
+								0.5,
+								0.95,
+								0.5,
+								0.85,
+								1,
+								0.15,
+								1
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 945802671549369,
+				"name": "Default",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 0
+			}
+		],
+		"subfolders": []
+	}
+}

@@ -1,0 +1,62 @@
+{
+	"name": "butonlar_btn",
+	"plugin-id": "Sprite",
+	"sid": 427701027552549,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 300,
+						"height": 110,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 8700301,
+						"collisionPoly": {
+							"points": [
+								0.07333333333333333,
+								0,
+								0.9533333333333334,
+								0.03636363636363636,
+								0.98,
+								0.13636363636363635,
+								0.98,
+								0.7909090909090909,
+								0.92,
+								0.9363636363636364,
+								0.02666666666666667,
+								0.8636363636363636,
+								0.013333333333333334,
+								0.7909090909090909,
+								0.013333333333333334,
+								0.14545454545454545,
+								0.023333333333333334,
+								0.08181818181818182
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 494187712071953,
+				"name": "Animation 1",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

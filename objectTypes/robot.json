@@ -1,0 +1,58 @@
+{
+	"name": "robot",
+	"plugin-id": "Sprite",
+	"sid": 742546871323861,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 555,
+						"height": 821,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 3735815,
+						"collisionPoly": {
+							"points": [
+								0.6576576576576577,
+								0.023142509135200974,
+								0.9693693693693693,
+								0.3081607795371498,
+								0.9675675675675676,
+								0.6626065773447016,
+								0.8378378378378378,
+								0.9732034104750305,
+								0.7441441441441441,
+								0.9805115712545676,
+								0.2882882882882883,
+								0.928136419001218,
+								0.04864864864864865,
+								0.34226552984165654
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 224926188235974,
+				"name": "Animation 1",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

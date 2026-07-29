@@ -1,0 +1,382 @@
+{
+	"projectFormatVersion": 1,
+	"savedWithRelease": 49500,
+	"name": "Ciling Agac Prototip",
+	"runtime": "c3",
+	"useWorker": "auto",
+	"bundleAddons": false,
+	"usedAddons": [
+		{
+			"type": "plugin",
+			"id": "Audio",
+			"name": "Audio",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "Browser",
+			"name": "Browser",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "Keyboard",
+			"name": "Keyboard",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "Mouse",
+			"name": "Mouse",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "Sprite",
+			"name": "Sprite",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "Text",
+			"name": "Text",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "Touch",
+			"name": "Touch",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "behavior",
+			"id": "Physics",
+			"name": "Physics",
+			"author": "Scirra",
+			"bundled": false
+		}
+	],
+	"uniqueId": "y3rly8jehgi",
+	"objectTypes": {
+		"items": [
+			"giris",
+			"bilgi",
+			"Mouse",
+			"arka_plan",
+			"Keyboard",
+			"Browser",
+			"yonerge",
+			"tebrikler",
+			"Audio",
+			"Touch",
+			"zemin",
+			"robot",
+			"butonlar_zemin",
+			"Sprite",
+			"ProtoBackground",
+			"ProtoCharacter",
+			"ProtoChiling",
+			"ProtoTarget",
+			"ProtoButton",
+			"ProtoPanel",
+			"ProtoImpact",
+			"ProtoText",
+			"sopa"
+		],
+		"subfolders": [
+			{
+				"items": [
+					"anaysayfa_btn",
+					"basla_btn",
+					"bilgi_btn",
+					"ses_ac_btn",
+					"tam_ekran_btn",
+					"yeniden_oyna_btn",
+					"butonlar_btn"
+				],
+				"subfolders": [],
+				"name": "butonlar"
+			}
+		]
+	},
+	"functionsName": "Functions",
+	"autosaveData": null,
+	"containers": [],
+	"families": {
+		"items": [
+			"Fam_butonlar"
+		],
+		"subfolders": []
+	},
+	"layouts": {
+		"items": [
+			"Menu",
+			"NasilOynanir",
+			"Oyun"
+		],
+		"subfolders": []
+	},
+	"eventSheets": {
+		"items": [
+			"MenuES",
+			"NasilOynanirES",
+			"OyunES"
+		],
+		"subfolders": []
+	},
+	"rootFileFolders": {
+		"script": {
+			"items": [
+				{
+					"name": "main.js",
+					"type": "application/javascript",
+					"sid": 612734895021347,
+					"script-info": {
+						"purpose": "main"
+					}
+				}
+			],
+			"subfolders": []
+		},
+		"sound": {
+			"items": [
+				{
+					"name": "ok.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 580300778572070,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "tebrikler.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 439063987211448,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "fon.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 189218048640446,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "son_tebrik.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 914646996029900,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "yonerge.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 473127445471542,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "bilgi.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 206616164131990,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "giris.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 519834451626322,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "sopa_vurma_sesi.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 870570521967845,
+					"file-info": {
+						"purpose": "none"
+					}
+				}
+			],
+			"subfolders": []
+		},
+		"music": {
+			"items": [],
+			"subfolders": []
+		},
+		"video": {
+			"items": [],
+			"subfolders": []
+		},
+		"font": {
+			"items": [],
+			"subfolders": []
+		},
+		"icon": {
+			"items": [
+				{
+					"name": "icon-256.png",
+					"type": "image/png",
+					"sid": 371191938437779,
+					"icon-info": {
+						"purpose": "app-icon"
+					}
+				},
+				{
+					"name": "icon-512.png",
+					"type": "image/png",
+					"sid": 714896387606944,
+					"icon-info": {
+						"purpose": "app-icon"
+					}
+				},
+				{
+					"name": "icon-64.png",
+					"type": "image/png",
+					"sid": 243598275744368,
+					"icon-info": {
+						"purpose": "app-icon"
+					}
+				},
+				{
+					"name": "loading-logo.png",
+					"type": "image/png",
+					"sid": 924969501793784,
+					"icon-info": {
+						"purpose": "loading-logo"
+					}
+				},
+				{
+					"name": "icon-16.png",
+					"type": "image/png",
+					"sid": 131435970367050,
+					"icon-info": {
+						"purpose": "app-icon"
+					}
+				},
+				{
+					"name": "icon-32.png",
+					"type": "image/png",
+					"sid": 348201880630855,
+					"icon-info": {
+						"purpose": "app-icon"
+					}
+				},
+				{
+					"name": "icon-128.png",
+					"type": "image/png",
+					"sid": 303258944253645,
+					"icon-info": {
+						"purpose": "app-icon"
+					}
+				},
+				{
+					"name": "icon-114.png",
+					"type": "image/png",
+					"sid": 404649940781499,
+					"icon-info": {
+						"purpose": "none"
+					}
+				}
+			],
+			"subfolders": []
+		},
+		"general": {
+			"items": [],
+			"subfolders": []
+		}
+	},
+	"timelines": {
+		"items": [
+			"Timeline 1"
+		],
+		"subfolders": [
+			{
+				"items": [],
+				"subfolders": []
+			}
+		]
+	},
+	"flowcharts": {
+		"items": [
+			"Flowchart 1"
+		],
+		"subfolders": []
+	},
+	"models3d": {
+		"items": [],
+		"subfolders": []
+	},
+	"properties": {
+		"description": "",
+		"version": "1.0.0.0",
+		"autoIncrementVersion": false,
+		"author": "Emre",
+		"authorEmail": "",
+		"authorWebsite": "",
+		"appId": "",
+		"pixelRounding": false,
+		"zAxisScale": "regular",
+		"fov": 0.7853981633974483,
+		"useLoaderLayout": false,
+		"fullscreenMode": "letterbox-scale",
+		"fullscreenQuality": "high",
+		"viewportFit": "auto",
+		"backgroundColor": [
+			0,
+			0,
+			0,
+			0
+		],
+		"splashColor": [
+			1,
+			1,
+			1,
+			0
+		],
+		"useThemeColor": false,
+		"themeColor": [
+			1,
+			1,
+			1,
+			0
+		],
+		"orientations": "landscape",
+		"webgpu": "auto",
+		"multitexturing": "auto",
+		"gpuPreference": "high-performance",
+		"framerateMode": "vsync",
+		"fixedFramerate": 30,
+		"sampling": "trilinear",
+		"downscaling": "medium",
+		"renderingMode": "auto",
+		"anisotropicFiltering": "auto",
+		"zNear": 1,
+		"zFar": 10000,
+		"maxSpriteSheetSize": 2048,
+		"loaderStyle": "progress-logo",
+		"preloadSounds": true,
+		"uidAllocationMode": "increment",
+		"cordovaiOSScheme": "app",
+		"cordovaAndroidScheme": "https",
+		"exportFileStructure": "folders",
+		"scriptsType": "module"
+	},
+	"viewportWidth": 1920,
+	"viewportHeight": 1080,
+	"firstLayout": null
+}
