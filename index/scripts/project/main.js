@@ -140,8 +140,13 @@ function setupGame(runtime) {
 		scene.targetSticks.push({
 			sprite: stickSprite,
 			standing: true,
+			falling: false,
 			x: stickX,
-			y: stickY
+			y: stickY,
+			vx: 0,
+			vy: 0,
+			angularVelocity: 0,
+			angle: 0
 		});
 	}
 
@@ -226,9 +231,40 @@ function tick(runtime) {
 		scene.meter = (Math.sin(scene.phaseTime * LIFT_METER_SPEED - Math.PI / 2) + 1) / 2;
 		scene.meterMarker.x = 620 + scene.meter * 680;
 		scene.meterMarker.isVisible = true;
+
+		// 1. Vuruş (Yerden havalanma): Hazir -> Kaldir -> Vur -> Kaldir (Kaldir pozunda bekler)
+		if (scene.phaseTime < 0.10) {
+			if (scene.character.animationName !== "Kaldir")
+				scene.character.setAnimation("Kaldir", "beginning");
+		}
+		else if (scene.phaseTime < 0.26) {
+			if (scene.character.animationName !== "Vur")
+				scene.character.setAnimation("Vur", "beginning");
+		}
+		else {
+			// Havada 2. vuruşu beklerken Kaldir pozunda kalır
+			if (scene.character.animationName !== "Kaldir")
+				scene.character.setAnimation("Kaldir", "beginning");
+		}
 	}
 	else {
 		scene.meterMarker.isVisible = false;
+	}
+
+	if (scene.phase === "flight") {
+		// 2. Vuruş (Havadakine vurma): (Kaldir'dan başlar) -> Vur -> Kaldir -> Hazir
+		if (scene.phaseTime < 0.14) {
+			if (scene.character.animationName !== "Vur")
+				scene.character.setAnimation("Vur", "beginning");
+		}
+		else if (scene.phaseTime < 0.32) {
+			if (scene.character.animationName !== "Kaldir")
+				scene.character.setAnimation("Kaldir", "beginning");
+		}
+		else {
+			if (scene.character.animationName !== "Hazir")
+				scene.character.setAnimation("Hazir", "beginning");
+		}
 	}
 
 	if (scene.impactTimer > 0) {
@@ -242,18 +278,27 @@ function tick(runtime) {
 		scene.impact.isVisible = false;
 	}
 
-	if (scene.phase === "lift" || scene.phase === "flight") {
-		scene.vy += GRAVITY * dt;
-		scene.chiling.x += scene.vx * dt;
-		scene.chiling.y += scene.vy * dt;
-		scene.chiling.angleDegrees += (scene.phase === "flight" ? FLIGHT_SPIN_SPEED : LIFT_SPIN_SPEED) * dt;
+	if (scene.phase === "lift" || scene.phase === "flight" || scene.phase === "round-result") {
+		const currentTarget = scene.targetSticks ? scene.targetSticks[scene.round - 1] : null;
+		const isLanded = (scene.phase === "round-result" || (scene.phase === "flight" && scene.hasCollided)) && scene.chiling.y >= GROUND_Y - 8 && scene.vy >= 0;
+
+		if (!isLanded) {
+			scene.vy += GRAVITY * dt;
+			scene.chiling.x += scene.vx * dt;
+			scene.chiling.y += scene.vy * dt;
+			scene.chiling.angleDegrees += (scene.phase === "flight" ? FLIGHT_SPIN_SPEED : LIFT_SPIN_SPEED) * dt;
+		}
+		else {
+			scene.chiling.y = GROUND_Y - 8;
+			scene.chiling.angleDegrees = 0;
+			scene.vx = 0;
+			scene.vy = 0;
+		}
 
 		if (scene.phase === "lift" && scene.chiling.y >= GROUND_Y && scene.vy > 0) {
 			showFail(runtime, "Çiling yere düştü! Vuruş yapamadın.");
 		}
 		else if (scene.phase === "flight") {
-			const currentTarget = scene.targetSticks[scene.round - 1];
-
 			if (
 				scene.isHit &&
 				!scene.hasCollided &&
@@ -264,15 +309,24 @@ function tick(runtime) {
 				scene.hasCollided = true;
 				playSound(runtime, "sopa_vurma_sesi");
 				scene.impact.x = currentTarget.x;
-				scene.impact.y = currentTarget.y;
-				scene.impact.width = 150;
-				scene.impact.height = 150;
+				scene.impact.y = currentTarget.y - 15;
+				scene.impact.width = 170;
+				scene.impact.height = 170;
 				scene.impact.opacity = 1;
 				scene.impactTimer = 0.3;
 
+				// 1. Target stick tips over right at its standing spot & lies flat (90 degrees)
 				currentTarget.standing = false;
-				currentTarget.sprite.angleDegrees = 85;
-				currentTarget.sprite.y = GROUND_Y - 15;
+				currentTarget.falling = true;
+				currentTarget.vx = 35;
+				currentTarget.vy = -50;
+				currentTarget.angularVelocity = 360;
+				currentTarget.angle = 0;
+
+				// 2. ProtoChiling drops straight down onto the ground & lies flat (0 degrees)
+				scene.vx = 25;
+				scene.vy = 160;
+
 				scene.targetsHit++;
 				scene.scoreText.text = `DEVRİLEN: ${scene.targetsHit} / 3`;
 
@@ -287,22 +341,50 @@ function tick(runtime) {
 					showWin(runtime);
 				}
 			}
-			else if (!scene.isHit && scene.chiling.y >= GROUND_Y && scene.vy > 0) {
-				scene.chiling.y = GROUND_Y;
+			else if (!scene.isHit && scene.chiling.y >= GROUND_Y - 8 && scene.vy > 0) {
+				scene.chiling.y = GROUND_Y - 8;
 				showFail(runtime, "Karavana! Sopayı vuramadın.");
-			}
-			else if (scene.isHit && scene.chiling.y >= GROUND_Y + 50) {
-				if (scene.round < scene.maxRounds && scene.phase !== "round-result") {
-					scene.phase = "round-result";
-					scene.phaseTime = 0;
-				}
 			}
 		}
 	}
-	else if (scene.phase === "round-result" && scene.phaseTime >= 1.6) {
+
+	if (scene.phase === "round-result" && scene.phaseTime >= 1.6) {
 		if (scene.round < scene.maxRounds) {
 			scene.round++;
 			resetRound();
+		}
+	}
+
+	// Update target sticks tipping over right at their spot
+	if (scene.targetSticks) {
+		for (const stick of scene.targetSticks) {
+			if (stick.falling) {
+				stick.vy += GRAVITY * 1.4 * dt;
+				stick.x += stick.vx * dt;
+				stick.y += stick.vy * dt;
+				stick.angle += stick.angularVelocity * dt;
+
+				if (stick.angle >= 90) {
+					stick.angle = 90;
+					stick.angularVelocity = 0;
+				}
+
+				stick.sprite.x = stick.x;
+				stick.sprite.y = stick.y;
+				stick.sprite.angleDegrees = stick.angle;
+
+				const stickGroundY = GROUND_Y - 18;
+				if (stick.y >= stickGroundY) {
+					stick.y = stickGroundY;
+					stick.sprite.y = stickGroundY;
+					stick.angle = 90;
+					stick.sprite.angleDegrees = 90;
+					stick.vy = 0;
+					stick.vx = 0;
+					stick.angularVelocity = 0;
+					stick.falling = false;
+				}
+			}
 		}
 	}
 }
@@ -417,9 +499,9 @@ function hitChiling(runtime) {
 		const targetStick = scene.targetSticks[scene.round - 1];
 		const tx = targetStick.x;
 		const ty = targetStick.y;
-		const flightTime = 0.65;
 		const dx = tx - scene.chiling.x;
 		const dy = ty - scene.chiling.y;
+		const flightTime = 0.55 + (dx / 1000) * 0.15;
 
 		scene.vx = dx / flightTime;
 		scene.vy = (dy - 0.5 * GRAVITY * flightTime * flightTime) / flightTime;

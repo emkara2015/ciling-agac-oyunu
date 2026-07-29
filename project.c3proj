@@ -1,7 +1,7 @@
 {
 	"projectFormatVersion": 1,
 	"savedWithRelease": 49500,
-	"name": "Ciling Agac Prototip",
+	"name": "Ciling Agac",
 	"runtime": "c3",
 	"useWorker": "auto",
 	"bundleAddons": false,
@@ -143,7 +143,22 @@
 					}
 				}
 			],
-			"subfolders": []
+			"subfolders": [
+				{
+					"items": [
+						{
+							"name": "main.js",
+							"type": "application/javascript",
+							"sid": 711396168215227,
+							"script-info": {
+								"purpose": "main"
+							}
+						}
+					],
+					"subfolders": [],
+					"name": "project"
+				}
+			]
 		},
 		"sound": {
 			"items": [
@@ -378,5 +393,5 @@
 	},
 	"viewportWidth": 1920,
 	"viewportHeight": 1080,
-	"firstLayout": null
+	"firstLayout": "Menu"
 }
