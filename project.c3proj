@@ -141,6 +141,78 @@
 					"script-info": {
 						"purpose": "main"
 					}
+				},
+				{
+					"name": "c3main.js",
+					"type": "application/javascript",
+					"sid": 960284090534980,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "dispatchworker.js",
+					"type": "application/javascript",
+					"sid": 737856111637430,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "c3runtime.js",
+					"type": "application/javascript",
+					"sid": 212189562070143,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "jobworker.js",
+					"type": "application/javascript",
+					"sid": 862938342106162,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "modernjscheck.js",
+					"type": "application/javascript",
+					"sid": 446147719236405,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "objRefTable.js",
+					"type": "application/javascript",
+					"sid": 969114474176660,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "register-sw.js",
+					"type": "application/javascript",
+					"sid": 589057309579155,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "offlineclient.js",
+					"type": "application/javascript",
+					"sid": 690408903975124,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "supportcheck.js",
+					"type": "application/javascript",
+					"sid": 210314563308788,
+					"script-info": {
+						"purpose": "none"
+					}
 				}
 			],
 			"subfolders": [

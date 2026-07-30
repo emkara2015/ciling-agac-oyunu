@@ -7,6 +7,10 @@ const LIFT_METER_PHASE_AT_APEX = Math.PI * 1.05;
 const LIFT_METER_SPEED = LIFT_METER_PHASE_AT_APEX / (Math.abs(LIFT_VELOCITY_Y) / GRAVITY);
 const LIFT_SPIN_SPEED = 180;
 const FLIGHT_SPIN_SPEED = 430;
+const METER_START_X = 620;
+const METER_TRAVEL_WIDTH = 680;
+const METER_GREEN_ZONE_WIDTH = 165;
+const METER_MISS_ZONE_RATIO = 0.17;
 const soundBuffers = new Map();
 const audioState = {
 	isMuted: false,
@@ -103,13 +107,14 @@ function setupHowTo(runtime) {
 	makeText(runtime, "Çiling havadayken alttaki sarı işaret hareket etmeye başlar.", 390, 350, 1150, 110, 25, [0.93, 0.98, 0.94], "left", false);
 
 	makeText(runtime, "3", 285, 495, 90, 90, 43, [1, 0.78, 0.25], "center", true);
-	makeText(runtime, "Sarı işaret yeşil bölgeye geldiğinde tekrar dokun. Vuruş zamanlaması tam olursa karşıdaki sopa devrilir!", 390, 470, 1150, 135, 25, [0.93, 0.98, 0.94], "left", false);
+	makeText(runtime, "Yalnızca sarı işaret yeşil bölgedeyken hedef sopaya vurabilirsin. Gri ve kırmızı alanlar ıska sayılır!", 390, 470, 1150, 135, 25, [0.93, 0.98, 0.94], "left", false);
 
 	scene.demoMeterBack = makeSprite(runtime, "ProtoPanel", "UI", 960, 660, 700, 52);
 	scene.demoMeterBack.colorRgb = [0.12, 0.24, 0.24];
-	scene.demoMeterZone = makeSprite(runtime, "ProtoPanel", "UI", 960, 660, 165, 35);
+	[scene.demoMeterMissLeft, scene.demoMeterMissRight] = makeMeterMissZones(runtime, 660);
+	scene.demoMeterZone = makeSprite(runtime, "ProtoPanel", "UI", 960, 660, METER_GREEN_ZONE_WIDTH, 35);
 	scene.demoMeterZone.colorRgb = [0.24, 0.82, 0.43];
-	scene.demoMeterMarker = makeSprite(runtime, "ProtoPanel", "UI", 620, 660, 24, 45);
+	scene.demoMeterMarker = makeSprite(runtime, "ProtoPanel", "UI", METER_START_X, 660, 24, 45);
 	scene.demoMeterMarker.colorRgb = [1, 0.75, 0.12];
 	makeText(runtime, "KARAVANA", 585, 690, 150, 45, 16, [0.74, 0.84, 0.78], "center", false);
 	makeText(runtime, "TAM İSABET!", 875, 690, 170, 45, 16, [0.50, 1, 0.61], "center", true);
@@ -179,9 +184,10 @@ function setupGame(runtime) {
 	scene.meterLabel = makeText(runtime, "VURUŞ ZAMANLAMASI", 710, 910, 500, 45, 18, [0.91, 0.97, 0.92], "center", true);
 	scene.meterBack = makeSprite(runtime, "ProtoPanel", "UI", 960, 990, 700, 52);
 	scene.meterBack.colorRgb = [0.12, 0.24, 0.24];
-	scene.meterZone = makeSprite(runtime, "ProtoPanel", "UI", 960, 990, 165, 35);
+	[scene.meterMissLeft, scene.meterMissRight] = makeMeterMissZones(runtime, 990);
+	scene.meterZone = makeSprite(runtime, "ProtoPanel", "UI", 960, 990, METER_GREEN_ZONE_WIDTH, 35);
 	scene.meterZone.colorRgb = [0.24, 0.82, 0.43];
-	scene.meterMarker = makeSprite(runtime, "ProtoPanel", "UI", 620, 990, 24, 45);
+	scene.meterMarker = makeSprite(runtime, "ProtoPanel", "UI", METER_START_X, 990, 24, 45);
 	scene.meterMarker.colorRgb = [1, 0.75, 0.12];
 	scene.meterMarker.isVisible = false;
 
@@ -195,6 +201,7 @@ function setupGame(runtime) {
 	scene.quality = 0;
 	scene.isHit = false;
 	scene.hasCollided = false;
+	scene.failReason = "";
 	scene.impactTimer = 0;
 	scene.meter = 0;
 	scene.finalPanel = null;
@@ -218,7 +225,7 @@ function tick(runtime) {
 	if (scene.name === "NasilOynanir") {
 		if (scene.demoMeterMarker) {
 			const demoValue = (Math.sin(scene.time * 3.2 - Math.PI / 2) + 1) / 2;
-			scene.demoMeterMarker.x = 620 + demoValue * 680;
+			scene.demoMeterMarker.x = METER_START_X + demoValue * METER_TRAVEL_WIDTH;
 		}
 		return;
 	}
@@ -229,7 +236,7 @@ function tick(runtime) {
 	scene.phaseTime += dt;
 	if (scene.phase === "lift") {
 		scene.meter = (Math.sin(scene.phaseTime * LIFT_METER_SPEED - Math.PI / 2) + 1) / 2;
-		scene.meterMarker.x = 620 + scene.meter * 680;
+		scene.meterMarker.x = METER_START_X + scene.meter * METER_TRAVEL_WIDTH;
 		scene.meterMarker.isVisible = true;
 
 		// 1. Vuruş (Yerden havalanma): Hazir -> Kaldir -> Vur -> Kaldir (Kaldir pozunda bekler)
@@ -343,7 +350,7 @@ function tick(runtime) {
 			}
 			else if (!scene.isHit && scene.chiling.y >= GROUND_Y - 8 && scene.vy > 0) {
 				scene.chiling.y = GROUND_Y - 8;
-				showFail(runtime, "Karavana! Sopayı vuramadın.");
+				showFail(runtime, scene.failReason || "Karavana! Sopayı vuramadın.");
 			}
 		}
 	}
@@ -479,14 +486,30 @@ function liftChiling(runtime) {
 
 function hitChiling(runtime) {
 	scene.quality = clamp(1 - Math.abs(scene.meter - 0.5) * 2, 0, 1);
+	const isInRedMissZone =
+		scene.meter <= METER_MISS_ZONE_RATIO ||
+		scene.meter >= 1 - METER_MISS_ZONE_RATIO;
+	const greenZoneHalfRatio = METER_GREEN_ZONE_WIDTH / METER_TRAVEL_WIDTH / 2;
+	const isInGreenHitZone = Math.abs(scene.meter - 0.5) <= greenZoneHalfRatio;
 	scene.phase = "flight";
-	scene.characterHitSoundPlayed = true;
-	playSound(runtime, "sopa_vurma_sesi");
+	scene.characterHitSoundPlayed = !isInRedMissZone;
 	scene.character.setAnimation("Vur", "beginning");
 	scene.phaseTime = 0;
 	scene.hasCollided = false;
 
-	scene.isHit = scene.quality >= 0.55;
+	scene.isHit = false;
+
+	if (isInRedMissZone) {
+		scene.failReason = "Iska geçti! Sopaya vuramadın.";
+		scene.message.text = "ISKA GEÇTİ!";
+		scene.message.fontColor = [1, 0.45, 0.35];
+		scene.hint.text = "Sarı işaret kırmızı alandaydı; çilinge temas edemedin!";
+		return;
+	}
+
+	scene.failReason = "";
+	playSound(runtime, "sopa_vurma_sesi");
+	scene.isHit = isInGreenHitZone;
 
 	scene.impact.x = scene.chiling.x;
 	scene.impact.y = scene.chiling.y;
@@ -528,6 +551,7 @@ function resetRound() {
 	scene.quality = 0;
 	scene.isHit = false;
 	scene.hasCollided = false;
+	scene.failReason = "";
 	scene.chiling.x = scene.chilingStartX;
 	scene.chiling.y = scene.chilingStartY;
 	scene.chiling.angleDegrees = -8;
@@ -587,6 +611,32 @@ function makeSprite(runtime, objectName, layerName, x, y, width, height) {
 	instance.width = width;
 	instance.height = height;
 	return instance;
+}
+
+function makeMeterMissZones(runtime, y) {
+	const zoneWidth = METER_TRAVEL_WIDTH * METER_MISS_ZONE_RATIO;
+	const leftZone = makeSprite(
+		runtime,
+		"ProtoPanel",
+		"UI",
+		METER_START_X + zoneWidth / 2,
+		y,
+		zoneWidth,
+		35
+	);
+	const rightZone = makeSprite(
+		runtime,
+		"ProtoPanel",
+		"UI",
+		METER_START_X + METER_TRAVEL_WIDTH - zoneWidth / 2,
+		y,
+		zoneWidth,
+		35
+	);
+
+	leftZone.colorRgb = [0.90, 0.16, 0.14];
+	rightZone.colorRgb = [0.90, 0.16, 0.14];
+	return [leftZone, rightZone];
 }
 
 function makeText(runtime, text, x, y, width, height, sizePt, color, align, bold) {
